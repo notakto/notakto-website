@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { toast } from "react-toastify";
+import {
+	dismissToast,
+	showErrorToast,
+} from "@/features/show-toast-with-cooldown/model/showToast";
 import {
 	TOAST_DURATION,
 	TOAST_IDS,
 } from "@/features/show-toast-with-cooldown/model/toast";
-import { useToastCooldown } from "@/features/show-toast-with-cooldown/model/useToastCooldown";
 import ModalOverlay from "@/widgets/modal-overlay/ui/ModalOverlay";
 import PlayerNameField from "@/widgets/player-name-field/ui/PlayerNameField";
 import PlayerNameFormContainer from "@/widgets/player-name-form-container/ui/PlayerNameFormContainer";
@@ -30,9 +32,6 @@ const PlayerNamesModal = ({
 	const [player1, setPlayer1] = useState(initialNames[0] || "Player 1");
 	const [player2, setPlayer2] = useState(initialNames[1] || "Player 2");
 
-	const { canShowToast, triggerToastCooldown, resetCooldown } =
-		useToastCooldown(TOAST_DURATION);
-
 	useEffect(() => {
 		setPlayer1(initialNames[0] || "Player 1");
 		setPlayer2(initialNames[1] || "Player 2");
@@ -43,14 +42,10 @@ const PlayerNamesModal = ({
 		const trimmedPlayer2Name = player2.trim();
 
 		if (!trimmedPlayer1Name || !trimmedPlayer2Name) {
-			if (canShowToast()) {
-				toast.error("Player name cannot be empty.", {
-					toastId: TOAST_IDS.PlayerNames.Empty,
-					autoClose: TOAST_DURATION,
-					onClose: resetCooldown,
-				});
-				triggerToastCooldown();
-			}
+			showErrorToast("Player name cannot be empty.", {
+				toastId: TOAST_IDS.PlayerNames.Empty,
+				autoClose: TOAST_DURATION,
+			});
 			return;
 		}
 		const finalPlayer1 = trimmedPlayer1Name || "Player 1";
@@ -59,20 +54,15 @@ const PlayerNamesModal = ({
 		setPlayer2(finalPlayer2);
 
 		if (finalPlayer1.toLowerCase() === finalPlayer2.toLowerCase()) {
-			if (canShowToast()) {
-				toast.error("Player 1 and Player 2 cannot have the same name.", {
-					toastId: TOAST_IDS.PlayerNames.Duplicate,
-					autoClose: TOAST_DURATION,
-					onClose: resetCooldown,
-				});
-				triggerToastCooldown();
-			}
+			showErrorToast("Player 1 and Player 2 cannot have the same name.", {
+				toastId: TOAST_IDS.PlayerNames.Duplicate,
+				autoClose: TOAST_DURATION,
+			});
 			return;
 		}
 
-		toast.dismiss(TOAST_IDS.PlayerNames.Duplicate);
-		toast.dismiss(TOAST_IDS.PlayerNames.Empty);
-		resetCooldown();
+		dismissToast(TOAST_IDS.PlayerNames.Duplicate);
+		dismissToast(TOAST_IDS.PlayerNames.Empty);
 
 		onSubmit(finalPlayer1, finalPlayer2);
 	};

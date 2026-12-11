@@ -1,8 +1,11 @@
 import { Check, Pencil, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "react-toastify";
 import { useUser } from "@/features/authenticate-user/model/userStore";
 import { useProfile } from "@/features/manage-user-profile/model/profileStore";
+import {
+	showErrorToast,
+	showSuccessToast,
+} from "@/features/show-toast-with-cooldown/model/showToast";
 import updateName from "@/features/update-name/api/updateNameApis";
 import ProfileDetailLabel from "@/widgets/profile-detail-label/ui/ProfileDetailLabel";
 
@@ -36,12 +39,12 @@ export default function ProfileNameRow({ value }: ProfileNameRowProps) {
 		const trimmedName = name.trim();
 
 		if (!trimmedName) {
-			toast.error("Name cannot be empty");
+			showErrorToast("Name cannot be empty");
 			return;
 		}
 
 		if (trimmedName === value) {
-			toast.error("Name cannot be same as before");
+			showErrorToast("Name cannot be same as before");
 			return;
 		}
 
@@ -60,11 +63,11 @@ export default function ProfileNameRow({ value }: ProfileNameRowProps) {
 			setProfileName(trimmedName);
 			setEditing(false);
 
-			toast.success("Name updated successfully!");
+			showSuccessToast("Name updated successfully!");
 		} catch (error) {
 			console.error(error);
 
-			toast.error(
+			showErrorToast(
 				error instanceof Error ? error.message : "Failed to update name",
 			);
 		} finally {

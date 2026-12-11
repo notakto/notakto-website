@@ -3,28 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { PlayerNamesModalProps } from "@/widgets/player-names-modal/ui/PlayerNamesModal";
 import PlayerNamesModal from "@/widgets/player-names-modal/ui/PlayerNamesModal";
 
-//  mocking the toast library so tests don't break
-vi.mock("react-toastify", () => ({
-	toast: Object.assign(vi.fn(), {
-		dismiss: vi.fn(),
-	}),
-}));
-
-vi.mock("@/features/show-toast-with-cooldown/model/useToastCooldown", () => ({
-	useToastCooldown: () => ({
-		canShowToast: () => true,
-		triggerToastCooldown: vi.fn(),
-		resetCooldown: vi.fn(),
-	}),
-}));
-
-vi.mock("@/features/show-toast-with-cooldown/model/toast", () => ({
-	TOAST_DURATION: 5000,
-	TOAST_IDS: {
-		PlayerNames: {
-			Duplicate: "player-names-duplicate",
-		},
-	},
+vi.mock("@/features/show-toast-with-cooldown/model/showToast", () => ({
+	dismissToast: vi.fn(),
+	showErrorToast: vi.fn(),
 }));
 
 describe("PlayerNamesModal Character Limit Validation", () => {

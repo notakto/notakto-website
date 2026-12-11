@@ -1,0 +1,39 @@
+.notakto-toast {
+	box-sizing: border-box;
+	display: flex;
+	position: relative;
+	align-items: center;
+	justify-content: center;
+	width: calc(100vw - 2rem);
+	max-width: 400px;
+	margin-top: 2.5rem;
+	margin-bottom: 0.75rem;
+	padding: 0.75rem 1rem;
+	border: 3px solid var(--color-gray-700);
+	background-color: var(--color-gray-800);
+	color: var(--color-stone-300);
+	text-align: center;
+	font-size: 10px;
+	letter-spacing: 0.05em;
+	box-shadow: 3px 3px 0 var(--color-slate-950);
+}
+
+.Toastify__toast-body {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+	.notakto-toast {
+		margin-top: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.Toastify__toast,
+	.Toastify__progress-bar,
+	.Toastify__toast-icon {
+		animation: none !important;
+		transition: none !important;
+	}
+}
