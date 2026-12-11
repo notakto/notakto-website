@@ -22,7 +22,7 @@ function BuyCoinsModalContent({ onClose }: { onClose?: () => void }) {
 						<h2 className=" text-sm uppercase tracking-widest text-yellow-500 md:text-base">
 							Buy Coins
 						</h2>
-						<p className="mt-2  text-[9px] uppercase leading-5 text-stone-400">
+						<p className="mt-2  text-pixel-9 uppercase leading-5 text-stone-400">
 							Wallet top up
 						</p>
 					</div>
@@ -30,7 +30,7 @@ function BuyCoinsModalContent({ onClose }: { onClose?: () => void }) {
 						type="button"
 						aria-label="Close buy coins"
 						onClick={onClose}
-						className="h-10 w-10 shrink-0 border-3 border-gray-700 bg-slate-800  text-[10px] text-stone-400 shadow-[3px_3px_0_var(--color-slate-950)] hover:text-stone-300">
+						className="h-10 w-10 shrink-0 border-3 border-gray-700 bg-slate-800  text-pixel-10 text-stone-400 shadow-[3px_3px_0_var(--color-slate-950)] hover:text-stone-300">
 						X
 					</button>
 				</div>

@@ -85,7 +85,7 @@ export default function MobileBottomNav({
 										openModal(item.modal);
 										setMoreOpen(false);
 									}}
-									className=" text-[8px] text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
+									className=" text-pixel-8 text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
 									{item.icon} {item.label}
 								</button>
 							))}
@@ -100,7 +100,7 @@ export default function MobileBottomNav({
 									openModal(item.modal);
 									setMoreOpen(false);
 								}}
-								className=" text-[8px] text-yellow-500 hover:text-orange-50 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
+								className=" text-pixel-8 text-yellow-500 hover:text-orange-50 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
 								{item.icon} {item.label}
 							</button>
 						))}
@@ -115,7 +115,7 @@ export default function MobileBottomNav({
 									openModal(item.modal);
 									setMoreOpen(false);
 								}}
-								className=" text-[8px] text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
+								className=" text-pixel-8 text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
 								{item.icon} {item.label}
 							</button>
 						))}
@@ -128,7 +128,7 @@ export default function MobileBottomNav({
 									target="_blank"
 									rel="noopener noreferrer"
 									onClick={() => setMoreOpen(false)}
-									className=" text-[8px] text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
+									className=" text-pixel-8 text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap">
 									{item.icon} {item.label}
 								</a>
 							) : (
@@ -136,7 +136,7 @@ export default function MobileBottomNav({
 									key={item.href}
 									href={item.href}
 									onClick={() => setMoreOpen(false)}
-									className=" text-[8px] text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider whitespace-nowrap">
+									className=" text-pixel-8 text-stone-400 hover:text-stone-300 hover:bg-slate-800 px-3 py-2 text-left uppercase tracking-wider whitespace-nowrap">
 									{item.icon} {item.label}
 								</Link>
 							),
@@ -145,7 +145,7 @@ export default function MobileBottomNav({
 						<button
 							type="button"
 							onClick={handleAuth}
-							className={` text-[8px] px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap ${
+							className={` text-pixel-8 px-3 py-2 text-left uppercase tracking-wider cursor-pointer whitespace-nowrap ${
 								user
 									? "text-stone-400 hover:text-stone-300 hover:bg-slate-800"
 									: "text-rose-700 hover:text-rose-600 hover:bg-slate-800"
@@ -168,8 +168,8 @@ export default function MobileBottomNav({
 									? "text-yellow-500"
 									: "text-stone-400 hover:text-stone-300"
 							}`}>
-							<span className="text-[12px]">{item.icon}</span>
-							<span className="text-[6px] uppercase tracking-wider">
+							<span className="text-xs">{item.icon}</span>
+							<span className="text-pixel-6 uppercase tracking-wider">
 								{item.label}
 							</span>
 						</Link>
@@ -181,8 +181,8 @@ export default function MobileBottomNav({
 					className={`flex flex-col items-center justify-center gap-0.5 px-2 py-1  cursor-pointer ${
 						moreOpen ? "text-yellow-500" : "text-stone-400 hover:text-stone-300"
 					}`}>
-					<span className="text-[12px]">...</span>
-					<span className="text-[6px] uppercase tracking-wider">MORE</span>
+					<span className="text-xs">...</span>
+					<span className="text-pixel-6 uppercase tracking-wider">MORE</span>
 				</button>
 			</nav>
 		</>

@@ -18,7 +18,7 @@ export default function SidebarLogoLink({
 			className="block p-4 border-b-3 border-gray-700"
 			onMouseEnter={(event) => showTooltip(event, "HOME")}
 			onMouseLeave={hideTooltip}>
-			<div className=" text-rose-700 text-[10px] pixel-text-shadow">
+			<div className=" text-rose-700 text-pixel-10 pixel-text-shadow">
 				{isCollapsed ? "N" : "NOTAKTO"}
 			</div>
 		</Link>

@@ -9,7 +9,7 @@ export default function ExitBar({ text, ...props }: ExitBarProps) {
 		<div className="w-full bg-rose-700 py-3 text-center mt-auto border-t-3 border-gray-700">
 			<button
 				{...props}
-				className="text-stone-300 text-[10px]  uppercase tracking-wider cursor-pointer">
+				className="text-stone-300 text-pixel-10  uppercase tracking-wider cursor-pointer">
 				{text}
 			</button>
 		</div>

@@ -74,7 +74,7 @@ export default function ProfileNameRow({ value }: ProfileNameRowProps) {
 
 	return (
 		<div className="flex items-center justify-between gap-4">
-			<div className="flex min-w-0 items-center gap-0.5  md:text-[12px] text-[10px] text-stone-400">
+			<div className="flex min-w-0 items-center gap-0.5  md:text-xs text-pixel-10 text-stone-400">
 				<ProfileDetailLabel label="NAME" />
 
 				{editing ? (

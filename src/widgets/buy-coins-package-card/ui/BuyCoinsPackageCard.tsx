@@ -30,7 +30,7 @@ export default function BuyCoinsPackageCard({
 			)}
 			aria-pressed={selected}>
 			{selected && (
-				<span className="absolute right-2 top-2 bg-yellow-500 px-2 py-1 text-[6px] text-slate-950">
+				<span className="absolute right-2 top-2 bg-yellow-500 px-2 py-1 text-pixel-6 text-slate-950">
 					SELECTED
 				</span>
 			)}
@@ -52,7 +52,7 @@ export default function BuyCoinsPackageCard({
 				</div>
 			</span>
 
-			<span className="border-t-3 border-gray-700 pt-3 text-[8px] uppercase tracking-wider text-yellow-500">
+			<span className="border-t-3 border-gray-700 pt-3 text-pixel-8 uppercase tracking-wider text-yellow-500">
 				{coinPackage.packageId}
 			</span>
 		</button>
