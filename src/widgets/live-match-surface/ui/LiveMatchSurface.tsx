@@ -1,14 +1,10 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { toast } from "react-toastify";
 import { io } from "socket.io-client";
 import { useUser } from "@/features/authenticate-user/model/userStore";
-import {
-	TOAST_DURATION,
-	TOAST_IDS,
-} from "@/features/show-toast-with-cooldown/model/toast";
-import { useToastCooldown } from "@/features/show-toast-with-cooldown/model/useToastCooldown";
+import { showToast } from "@/features/show-toast-with-cooldown/model/showToast";
+import { TOAST_IDS } from "@/features/show-toast-with-cooldown/model/toast";
 import ExitBar from "@/widgets/exit-bar/ui/ExitBar";
 import GameLayout from "@/widgets/game-layout/ui/GameLayout";
 import LiveContainer from "@/widgets/live-container/ui/LiveContainer";
@@ -20,14 +16,13 @@ const socket = io(SERVER_URL);
 
 const LiveMode = () => {
 	const router = useRouter();
-	const { resetCooldown } = useToastCooldown(TOAST_DURATION);
 	const user = useUser((s) => s.user);
 	const authReady = useUser((s) => s.authReady);
 
 	useEffect(() => {
 		if (!authReady) return;
 		if (!user) {
-			toast("Please sign in!", {
+			showToast("Please sign in!", {
 				toastId: TOAST_IDS.User.SignInError,
 			});
 			router.push("/");
@@ -66,19 +61,18 @@ const LiveMode = () => {
 		});
 
 		socket.on("gameOver", (data: { loser: string }) => {
-			toast(data.loser === socket.id ? "You Lost!" : "You Won!", {
+			const playerLost = data.loser === socket.id;
+			showToast(playerLost ? "You Lost!" : "You Won!", {
 				toastId: TOAST_IDS.LiveMatch.GameOver,
-				autoClose: TOAST_DURATION,
-				onClose: resetCooldown,
+				type: playerLost ? "error" : "success",
 			});
 			resetGame();
 		});
 
 		socket.on("opponentDisconnected", () => {
-			toast("Opponent Disconnected! Searching for new match...", {
+			showToast("Opponent Disconnected! Searching for new match...", {
 				toastId: TOAST_IDS.LiveMatch.OpponentDisconnected,
-				autoClose: TOAST_DURATION,
-				onClose: resetCooldown,
+				type: "warning",
 			});
 			resetGame();
 		});

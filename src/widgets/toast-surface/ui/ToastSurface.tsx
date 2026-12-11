@@ -1,6 +1,5 @@
 "use client";
 
-// import "react-toastify/dist/ReactToastify.css";
 import type { ToastContainerProps } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import { TOAST_DURATION } from "@/features/show-toast-with-cooldown/model/toast";
@@ -20,10 +19,25 @@ export function CustomToastContainer({
 	pauseOnFocusLoss = false,
 	draggable = true,
 	pauseOnHover = true,
-	closeButton = false,
+	limit = 5,
 	toastClassName,
 	...rest
 }: CustomToastContainerProps = {}) {
+	const resolveToastClassName: NonNullable<
+		ToastContainerProps["toastClassName"]
+	> = (info) => {
+		const customClassName =
+			typeof toastClassName === "function"
+				? toastClassName(info)
+				: toastClassName;
+		const appClassName =
+			"notakto-toast px-4 flex items-center justify-center relative mt-10 sm:mt-0 text-[10px] text-center w-[calc(100vw-2rem)] max-w-[400px] wrap-anywhere bg-gray-800 text-stone-300 border-3 border-gray-700 py-3 shadow-[3px_3px_0_var(--color-slate-950)] tracking-wider mb-3";
+
+		return [info?.defaultClassName, appClassName, customClassName]
+			.filter(Boolean)
+			.join(" ");
+	};
+
 	return (
 		<ToastContainer
 			position={position}
@@ -37,11 +51,10 @@ export function CustomToastContainer({
 			closeButton={(props) => (
 				<ToastCloseButton closeToast={props.closeToast} />
 			)}
-			toastClassName={
-				toastClassName ||
-				(() =>
-					"px-10 flex items-center justify-center relative mt-10 sm:mt-0 text-[10px]  text-center w-[calc(100vw-2rem)] max-w-[400px] bg-gray-800 text-stone-300 border-3 border-gray-700 px-4 py-3 shadow-[3px_3px_0_var(--color-slate-950)] tracking-wider mb-3")
-			}
+			limit={limit}
+			theme="dark"
+			aria-label="Notifications"
+			toastClassName={resolveToastClassName}
 			className="pb-2"
 			{...rest}
 		/>

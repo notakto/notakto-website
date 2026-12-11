@@ -4,7 +4,6 @@
 
 import type { User } from "firebase/auth";
 import { useEffect, useRef } from "react";
-import { toast } from "react-toastify";
 import { signIn } from "@/features/authenticate-user/api/authApis";
 // Firebase module
 import { onAuthStateChangedListener } from "@/features/authenticate-user/api/firebase";
@@ -12,6 +11,7 @@ import { useUser } from "@/features/authenticate-user/model/userStore";
 import { useProfile } from "@/features/manage-user-profile/model/profileStore";
 import { getWallet } from "@/features/manage-wallet/api/walletApis";
 import { useCoins, useXP } from "@/features/manage-wallet/model/walletStore";
+import { showErrorToast } from "@/features/show-toast-with-cooldown/model/showToast";
 
 const InitializeClientSession = (): null => {
 	const setUser = useUser(
@@ -76,12 +76,12 @@ const InitializeClientSession = (): null => {
 						setXP(wallet.xp);
 						setAuthReady(true);
 					} else {
-						toast.error("get wallet failed");
+						showErrorToast("get wallet failed");
 						setAuthReady(true);
 					}
 				} catch (error) {
 					console.error("Auth error:", error);
-					toast.error("Authentication failed");
+					showErrorToast("Authentication failed");
 					setAuthReady(true);
 				} finally {
 					pendingSignInRef.current.delete(userId);

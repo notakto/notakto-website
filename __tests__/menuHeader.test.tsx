@@ -24,14 +24,6 @@ vi.mock("@/features/authenticate-user/model/userStore", () => ({
 		}),
 }));
 
-vi.mock("@/features/show-toast-with-cooldown/model/useToastCooldown", () => ({
-	useToastCooldown: () => ({
-		canShowToast: () => true,
-		triggerToastCooldown: vi.fn(),
-		resetCooldown: vi.fn(),
-	}),
-}));
-
 describe("Menu Header", () => {
 	it("renders the menu page header correctly", () => {
 		render(<Menu />);

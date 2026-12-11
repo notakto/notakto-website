@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "react-toastify";
 import type {
 	MakeMoveResponse,
 	SkipMoveResponse,
@@ -38,6 +37,10 @@ import {
 	playWinSound,
 } from "@/features/play-game-audio/lib/sounds";
 import { useSound } from "@/features/play-game-audio/model/soundStore";
+import {
+	showErrorToast,
+	showToast,
+} from "@/features/show-toast-with-cooldown/model/showToast";
 import { TOAST_IDS } from "@/features/show-toast-with-cooldown/model/toast";
 import { useShortcut } from "@/features/use-keyboard-shortcuts/model/useShortcut";
 import { formatElapsedTime } from "@/shared/lib/time";
@@ -169,7 +172,7 @@ export function useComputerMatchController() {
 		try {
 			if (!user) {
 				console.log("initGame: user not authenticated");
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -180,7 +183,7 @@ export function useComputerMatchController() {
 					success: false,
 					error: "Unknown error",
 				};
-				toast.error(`Failed to create game: ${err.error}`);
+				showErrorToast(`Failed to create game: ${err.error}`);
 				return;
 			}
 
@@ -193,12 +196,12 @@ export function useComputerMatchController() {
 					resp.boardSize,
 				);
 			} catch (error) {
-				toast.error(`Failed to initialize game boards: ${error}`);
+				showErrorToast(`Failed to initialize game boards: ${error}`);
 				return;
 			}
 
 			if (newBoards.length === 0) {
-				toast.error("Failed to initialize game boards");
+				showErrorToast("Failed to initialize game boards");
 				return;
 			}
 			sessionIdRef.current = resp.sessionId;
@@ -225,7 +228,7 @@ export function useComputerMatchController() {
 			setElapsed(0);
 			setHasMoveHappened(countTotalMoves(newBoards) > 0);
 		} catch (error) {
-			toast.error(`Error initializing game: ${error}`);
+			showErrorToast(`Error initializing game: ${error}`);
 			router.push("/");
 		}
 	};
@@ -247,7 +250,7 @@ export function useComputerMatchController() {
 		}
 		try {
 			if (!user) {
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -263,7 +266,7 @@ export function useComputerMatchController() {
 					success: false,
 					error: "Unknown error",
 				};
-				toast.error(`Failed to make move: ${err.error}`);
+				showErrorToast(`Failed to make move: ${err.error}`);
 				return;
 			}
 			const resp = data as MakeMoveResponse;
@@ -271,12 +274,12 @@ export function useComputerMatchController() {
 			try {
 				newBoards = convertBoard(resp.boards, numberOfBoards, boardSize);
 			} catch (error) {
-				toast.error(`Failed to initialize game boards: ${error}`);
+				showErrorToast(`Failed to initialize game boards: ${error}`);
 				return;
 			}
 
 			if (newBoards.length === 0) {
-				toast.error("Failed to initialize game boards");
+				showErrorToast("Failed to initialize game boards");
 				return;
 			}
 
@@ -336,7 +339,7 @@ export function useComputerMatchController() {
 				playMoveSound(sfxMute);
 			}
 		} catch (error) {
-			toast.error(`Error making move ${error}`);
+			showErrorToast(`Error making move ${error}`);
 		} finally {
 			setIsProcessing(false);
 		}
@@ -348,7 +351,7 @@ export function useComputerMatchController() {
 
 		try {
 			if (!user) {
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -359,12 +362,12 @@ export function useComputerMatchController() {
 			);
 			console.log(data);
 			if (!data.success) {
-				toast.error("Failed to reset game");
+				showErrorToast("Failed to reset game");
 				return;
 			}
 			await initGame(numberOfBoards, boardSize, difficulty);
 		} catch (error) {
-			toast.error(`Error resetting game ${error}`);
+			showErrorToast(`Error resetting game ${error}`);
 		} finally {
 			setIsResetting(false);
 		}
@@ -373,14 +376,14 @@ export function useComputerMatchController() {
 	const handleUndo = async () => {
 		if (blockedByPendingOperation()) return;
 		if (coins < 100) {
-			toast.error("Not enough coins");
+			showErrorToast("Not enough coins");
 			return;
 		}
 		setIsUndoing(true);
 
 		try {
 			if (!user) {
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -393,7 +396,7 @@ export function useComputerMatchController() {
 					success: false,
 					error: "Unknown error",
 				};
-				toast.error(`Failed to undo move: ${err.error}`);
+				showErrorToast(`Failed to undo move: ${err.error}`);
 				return;
 			}
 			const resp = data as UndoMoveResponse;
@@ -401,12 +404,12 @@ export function useComputerMatchController() {
 			try {
 				newBoards = convertBoard(resp.boards, numberOfBoards, boardSize);
 			} catch (error) {
-				toast.error(`Failed to initialize game boards: ${error}`);
+				showErrorToast(`Failed to initialize game boards: ${error}`);
 				return;
 			}
 
 			if (newBoards.length === 0) {
-				toast.error("Failed to initialize game boards");
+				showErrorToast("Failed to initialize game boards");
 				return;
 			}
 			setBoards(newBoards);
@@ -428,7 +431,7 @@ export function useComputerMatchController() {
 			setHasMoveHappened(remainingMoves > 0);
 			await syncWallet(await user.getIdToken());
 		} catch (error) {
-			toast.error(`Error undoing move: ${error}`);
+			showErrorToast(`Error undoing move: ${error}`);
 		} finally {
 			setIsUndoing(false);
 		}
@@ -437,14 +440,14 @@ export function useComputerMatchController() {
 	const handleSkip = async () => {
 		if (blockedByPendingOperation()) return;
 		if (coins < 200) {
-			toast.error("Not enough coins");
+			showErrorToast("Not enough coins");
 			return;
 		}
 		setIsSkipping(true);
 
 		try {
 			if (!user) {
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -457,7 +460,7 @@ export function useComputerMatchController() {
 					success: false,
 					error: "Unknown error",
 				};
-				toast.error(`Failed to skip move: ${err.error}`);
+				showErrorToast(`Failed to skip move: ${err.error}`);
 				return;
 			}
 			const resp = data as SkipMoveResponse;
@@ -465,12 +468,12 @@ export function useComputerMatchController() {
 			try {
 				newBoards = convertBoard(resp.boards, numberOfBoards, boardSize);
 			} catch (error) {
-				toast.error(`Failed to initialize game boards: ${error}`);
+				showErrorToast(`Failed to initialize game boards: ${error}`);
 				return;
 			}
 
 			if (newBoards.length === 0) {
-				toast.error("Failed to initialize game boards");
+				showErrorToast("Failed to initialize game boards");
 				return;
 			}
 
@@ -522,7 +525,7 @@ export function useComputerMatchController() {
 				playMoveSound(sfxMute);
 			}
 		} catch (error) {
-			toast.error(`Error skipping move: ${error}`);
+			showErrorToast(`Error skipping move: ${error}`);
 		} finally {
 			setIsSkipping(false);
 		}
@@ -537,7 +540,7 @@ export function useComputerMatchController() {
 
 		try {
 			if (!user) {
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -548,12 +551,12 @@ export function useComputerMatchController() {
 			);
 			console.log(data);
 			if (!data.success) {
-				toast.error("Failed to quit game");
+				showErrorToast("Failed to quit game");
 				return;
 			}
 			await initGame(newNumberOfBoards, newBoardSize, difficulty);
 		} catch (error) {
-			toast.error(`Error updating config: ${error}`);
+			showErrorToast(`Error updating config: ${error}`);
 		} finally {
 			setIsUpdatingConfig(false);
 		}
@@ -565,7 +568,7 @@ export function useComputerMatchController() {
 
 		try {
 			if (!user) {
-				toast.error("User not authenticated");
+				showErrorToast("User not authenticated");
 				router.push("/");
 				return;
 			}
@@ -576,12 +579,12 @@ export function useComputerMatchController() {
 			);
 			console.log(data);
 			if (!data.success) {
-				toast.error("Failed to quit game");
+				showErrorToast("Failed to quit game");
 				return;
 			}
 			await initGame(numberOfBoards, boardSize, level);
 		} catch (error) {
-			toast.error(`Error updating config: ${error}`);
+			showErrorToast(`Error updating config: ${error}`);
 		} finally {
 			setIsUpdatingDifficulty(false);
 		}
@@ -591,7 +594,7 @@ export function useComputerMatchController() {
 	useEffect(() => {
 		if (!authReady) return;
 		if (!user) {
-			toast("Please sign in!", {
+			showToast("Please sign in!", {
 				toastId: TOAST_IDS.User.SignInError,
 			});
 			router.push("/");
