@@ -37,9 +37,9 @@ interface MobileBottomNavProps {
 
 const MOBILE_NAV_ITEMS = [
 	{ href: "/", label: "HOME", icon: "H" },
-	{ href: "/vsComputer", label: "VS CPU", icon: ">" },
-	{ href: "/vsPlayer", label: "VS PLAYER", icon: "+" },
-	{ href: "/liveMatch", label: "LIVE", icon: "#" },
+	{ href: "/vs-computer", label: "VS CPU", icon: ">" },
+	{ href: "/vs-player", label: "VS PLAYER", icon: "+" },
+	{ href: "/live-match", label: "LIVE", icon: "#" },
 ];
 
 export default function MobileBottomNav({

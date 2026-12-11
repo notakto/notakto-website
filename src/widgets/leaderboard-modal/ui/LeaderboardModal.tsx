@@ -9,7 +9,7 @@ import { LeaderboardControls } from "@/widgets/leaderboard-control/ui/Leaderboar
 import { LeaderboardList } from "@/widgets/leaderboard-list/ui/LeaderboardList";
 import { LeaderboardTitle } from "@/widgets/leaderboard-title/ui/LeaderboardTitle";
 import ModalOverlay from "@/widgets/modal-overlay/ui/ModalOverlay";
-import PixelLoadingIndicator from "@/widgets/pixel-loading-indicator/PixelLoadingIndicator";
+import PixelLoadingIndicator from "@/widgets/pixel-loading-indicator/ui/PixelLoadingIndicator";
 
 interface LeaderboardModalProps {
 	visible: boolean;

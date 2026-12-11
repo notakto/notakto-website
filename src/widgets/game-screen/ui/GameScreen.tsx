@@ -22,7 +22,7 @@ import GameLeftPanel from "@/widgets/game-left-panel/ui/GameLeftPanel";
 import GameStatsPanel from "@/widgets/game-stats-panel/ui/GameStatsPanel";
 import GameStatusBar from "@/widgets/game-status-bar/ui/GameStatusBar";
 import GameTopBar from "@/widgets/game-top-bar/ui/GameTopBar";
-import PixelLoadingIndicator from "@/widgets/pixel-loading-indicator/PixelLoadingIndicator";
+import PixelLoadingIndicator from "@/widgets/pixel-loading-indicator/ui/PixelLoadingIndicator";
 
 interface PlayerPanel {
 	name: string;

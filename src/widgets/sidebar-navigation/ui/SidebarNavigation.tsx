@@ -23,7 +23,7 @@ import {
 	MODAL_ITEMS,
 	NAV_ITEMS,
 	WALLET_ITEMS,
-} from "@/widgets/sidebar-navigation/constants";
+} from "@/widgets/sidebar-navigation/constants/sidebarNavigation";
 import SidebarSectionLabel from "@/widgets/sidebar-section-label/ui/SidebarSectionLabel";
 import SidebarTooltip from "@/widgets/sidebar-tooltip/ui/SidebarTooltip";
 

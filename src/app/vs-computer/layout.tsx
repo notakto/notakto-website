@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 		"Challenge the AI in Notakto — the unique X-only tic-tac-toe game! Test your strategy against computer opponents of varying difficulty.",
 };
 
-export default function vsComputerLayout({
+export default function VsComputerLayout({
 	children,
 }: {
 	children: ReactNode;

@@ -12,6 +12,9 @@ Layer order:
 
 - Routes live in `src/app`. A route `layout.tsx` or `page.tsx` should assemble
   the page and stay thin.
+- Use lowercase kebab-case for route segments (for example, `vs-computer`).
+- Keep existing public routes working when renaming a segment; add a redirect
+  for the old path.
 - Upper layers may import lower layers. Example: a feature may import an entity.
 - Lower layers must not import upper layers. Example: an entity must not import
   a feature or widget.
@@ -33,7 +36,9 @@ in `shared`.
 
 Keep constants in the highest layer that needs them. If a constant is only used
 by one widget, keep it inside that widget, such as
-`src/widgets/downloads-page/constants/index.ts`.
+`src/widgets/downloads-page/constants/downloadPlatforms.ts`.
+Use a descriptive filename instead of a generic `index.ts` for constant
+modules.
 
 If multiple widgets need the same constant and the constant represents entity
 data, move it down to the owning entity and place it near the interface or type
@@ -86,3 +91,13 @@ cross-cutting and cannot belong to any specific route, widget, feature, or
 entity.
 
 Example: `src/shared/lib/time.ts`
+
+## Naming and tests
+
+- Use PascalCase for React component files and component functions.
+- Use camelCase for hooks, utilities, and model files; use kebab-case for
+  directories and route segments.
+- Keep automated tests in `__tests__` with kebab-case filenames ending in
+  `.test.ts` or `.test.tsx`.
+- Keep manual test plans under `docs/test-plans`, separate from executable
+  tests.

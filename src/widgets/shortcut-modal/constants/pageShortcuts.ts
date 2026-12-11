@@ -1,6 +1,6 @@
 import type { Shortcut } from "@/entities/shortcut/model/types";
 
-export const pageShortcuts: Record<string, Shortcut[]> = {
+export const PAGE_SHORTCUTS: Record<string, Shortcut[]> = {
 	"/": [
 		{ key: "Esc", action: "Close the modal" },
 		{ key: "Q", action: "Open keyboard shortcuts" },
@@ -8,7 +8,7 @@ export const pageShortcuts: Record<string, Shortcut[]> = {
 		{ key: "S", action: "Adjust sound" },
 		{ key: "P", action: "Open Profile" },
 	],
-	"/vsPlayer": [
+	"/vs-player": [
 		{ key: "Esc", action: "Close the modal" },
 		{ key: "M", action: "Go to main menu" },
 		{ key: "R", action: "Reset the game" },
@@ -17,7 +17,7 @@ export const pageShortcuts: Record<string, Shortcut[]> = {
 		{ key: "S", action: "Adjust sound" },
 		{ key: "Q", action: "Open keyboard shortcuts" },
 	],
-	"/vsComputer": [
+	"/vs-computer": [
 		{ key: "Esc", action: "Close the modal" },
 		{ key: "M", action: "Go to main menu" },
 		{ key: "R", action: "Reset the game" },
