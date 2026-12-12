@@ -4,6 +4,21 @@ const nextConfig: NextConfig = {
 	async redirects() {
 		return [
 			{
+				source: "/vsComputer",
+				destination: "/vs-computer",
+				permanent: true,
+			},
+			{
+				source: "/vsPlayer",
+				destination: "/vs-player",
+				permanent: true,
+			},
+			{
+				source: "/liveMatch",
+				destination: "/live-match",
+				permanent: true,
+			},
+			{
 				source: "/bugs",
 				destination: "https://github.com/notakto/notakto-website/issues",
 				permanent: true,

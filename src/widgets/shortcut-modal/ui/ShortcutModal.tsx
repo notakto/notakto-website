@@ -5,7 +5,7 @@ import ModalOverlay from "@/widgets/modal-overlay/ui/ModalOverlay";
 import { ShortcutButton } from "@/widgets/shortcut-button/ui/ShortcutButton";
 import ShortcutContainer from "@/widgets/shortcut-container/ui/ShortcutContainer";
 import ShortcutList from "@/widgets/shortcut-list/ui/ShortcutList";
-import { pageShortcuts } from "@/widgets/shortcut-modal/constants";
+import { PAGE_SHORTCUTS } from "@/widgets/shortcut-modal/constants/pageShortcuts";
 import ShortcutTitle from "@/widgets/shortcut-title/ui/ShortcutTitle";
 import ShortcutToggle from "@/widgets/shortcut-toggle/ui/ShortcutToggle";
 
@@ -19,7 +19,7 @@ export default function ShortcutModal({
 	onClose,
 }: ShortcutModalProps) {
 	const pathname = usePathname();
-	const shortcuts = pageShortcuts[pathname] || [];
+	const shortcuts = PAGE_SHORTCUTS[pathname] || [];
 
 	if (!visible) return null;
 

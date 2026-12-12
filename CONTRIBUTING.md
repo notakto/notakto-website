@@ -10,7 +10,7 @@ Assuming you have cloned the repository, follow these steps to set up your devel
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Node.js](https://nodejs.org/) (v20.9 or higher)
 - [pnpm](https://pnpm.io/installation)
 
 ### Quick Start
@@ -18,38 +18,26 @@ Assuming you have cloned the repository, follow these steps to set up your devel
 **Install the Dependencies**
 
 ```bash
-pnpm install:all 
+pnpm install
 ```
 
-**One command to start everything:**
+**Start the development server:**
 
 ```bash
-pnpm dev:local
-```
-
-This automatically:
-- Installs all dependencies for main app
-- Starts Next.js development server (http://localhost:3000)
-- Enables hot reload for the server
-
-**Alternative commands:**
-
-```bash
-# Start only Next.js app
 pnpm dev
 ```
 
-
 ## 🧪 Testing
 
-We use **Jest** and **React Testing Library**.
+We use **Vitest** and **React Testing Library**. Automated tests live in
+`__tests__/`; manual test plans live in `docs/test-plans/`.
 
 ```bash
 # Run all tests
 pnpm test
 
 # Check coverage
-pnpm test -- --coverage
+pnpm test:coverage
 
 # Lint code
 pnpm lint
@@ -81,7 +69,7 @@ pnpm test
 pnpm lint
 
 # Verify the application runs correctly
-pnpm dev:local
+pnpm dev
 ```
 
 All tests must pass and the application must run without errors before you create a pull request.
@@ -97,17 +85,23 @@ To test your changes in a production-like environment:
     docker-compose up --build
     ```
 
-This builds the web frontend, then start the services on port `3000`
+This builds the web frontend and starts it on port `3000`.
 ## 📦 Project Structure Overview
 
-The project follows a modern Next.js architecture:
+The project uses a feature-sliced structure. Route pages stay in `src/app` and
+compose UI from the other layers:
 
 ```text
 src/
-├── app/                   # Next.js route-based pages (vsComputer, vsPlayer, liveMatch)
-├── modals/                # Modal components for UI flows
-├── services/              # Core logic, AI engine, Zustand store, Firebase, etc.
+├── app/       # Next.js routes and global styles
+├── widgets/   # UI composition and display
+├── features/  # User flows, state changes, and API actions
+├── entities/  # Domain types, schemas, and rules
+└── shared/    # Cross-cutting utilities and styles
 ```
+
+See the [folder placement rulebook](./docs/fsd_rulebook.md) before adding or
+moving source files.
 
 ## 💡 Contribution Ideas
 
@@ -126,7 +120,7 @@ Check the [issues][9] tab and milestones for open tasks.
 Follow these guidelines to maintain code quality and consistency:
 
 ### General Standards
-* Format your code with **Prettier**
+* Format your code with **Biome**
 * Check your formatting with `pnpm lint` before committing
 * Use **TypeScript** exclusively
 * Avoid using the `any` type - prefer proper type definitions
@@ -134,25 +128,27 @@ Follow these guidelines to maintain code quality and consistency:
 
 ### Naming Conventions
 * Use `camelCase` for variables and functions
-* Use `PascalCase` for components and types
+* Use `PascalCase` for React component files, component functions, and types
+* Use `camelCase` for hooks and utility/model files
+* Use `kebab-case` for directories, route segments, and test filenames
 * Use `UPPER_SNAKE_CASE` for constants
 * Use descriptive names that explain purpose
 
 ### Code Organization
 * Favor functional components with hooks over class components
-* Keep logic modular and reusable - see the `services/` folder structure
-* Separate concerns: UI components, business logic, and data management
+* Keep route files thin and place code in the appropriate layer documented in
+  `docs/fsd_rulebook.md`
+* Keep feature behavior in `src/features`, domain rules and types in
+  `src/entities`, and cross-cutting code in `src/shared`
 * Use custom hooks for reusable stateful logic
 
 ### State Management
-* Use separate Zustand stores for different domains (coins, XP, player, game state)
-* Reuse logic from `services/logic.ts` and `ai.ts` wherever possible
-* Keep Firebase operations centralized in `services/firebase.ts`
+* Keep Zustand stores with the feature or domain whose state they manage
+* Keep Firebase authentication operations in the authentication feature
 
 ### Testing
 * Write unit tests for utility functions and business logic
 * Write integration tests for complex user flows
-* Maintain test coverage above 80%
 * Mock external dependencies in tests
 
 ## 🙋 We're Happy to Help
@@ -174,26 +170,15 @@ If something is confusing, that's valuable feedback - feel free to open a discus
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Jest Testing Framework](https://jestjs.io/docs/getting-started)
+- [Vitest](https://vitest.dev/guide/)
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 
 Thanks again for being part of Notakto! 🎮
 
-[1]: ./FIRST_PR.md
+[1]: ./docs/FIRST_PR.md
 [2]: https://docs.github.com/en/get-started/using-github/github-flow
 [3]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks
 [4]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
-[5]: ./package.json
-[6]: https://localhost:3000
-[7]: https://jestjs.io/
-[8]: https://testing-library.com/docs/react-testing-library/intro/
 [9]: https://github.com/rakshitg600/notakto-website/issues
-[10]: https://github.com/Rakshitg600/notakto-website/issues/13
 [11]: https://docs.docker.com/desktop/
-## 📚 Additional Resources
-...
-- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
-- [The Complete Guide to Readable Code][12]
-...
-[12]: https://fellow.ai/blog/the-complete-guide-to-readable-code/
 

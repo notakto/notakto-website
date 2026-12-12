@@ -6,7 +6,7 @@ import type {
 import { formatCents } from "@/shared/lib/formatCents";
 import BuyCoinsCheckoutSummaryLabel from "@/widgets/buy-coins-checkout-summary-label/ui/BuyCoinsCheckoutSummaryLabel";
 import BuyCoinsStatusLine from "@/widgets/buy-coins-status-line/ui/BuyCoinsStatusLine";
-import PixelLoadingIndicator from "@/widgets/pixel-loading-indicator/PixelLoadingIndicator";
+import PixelLoadingIndicator from "@/widgets/pixel-loading-indicator/ui/PixelLoadingIndicator";
 
 interface BuyCoinsCheckoutSummaryProps {
 	checkoutOpenBlocked: boolean;

@@ -5,7 +5,7 @@ import { useNavigateGameMode } from "@/features/navigate-game-mode/model/useNavi
 import { useShortcut } from "@/features/use-keyboard-shortcuts/model/useShortcut";
 import GameModeList from "@/widgets/game-mode-list/ui/GameModeList";
 import HomeFooterHint from "@/widgets/home-footer-hint/ui/HomeFooterHint";
-import { GAME_MODES } from "@/widgets/home-menu/constants";
+import { GAME_MODES } from "@/widgets/home-menu/constants/gameModes";
 import HomeMenuTitleBlock from "@/widgets/home-menu-title-block/ui/HomeMenuTitleBlock";
 import { MenuLayout } from "@/widgets/menu-layout/ui/MenuLayout";
 

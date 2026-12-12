@@ -27,27 +27,27 @@ export const WALLET_ITEMS: {
 }[] = [{ label: "BUY COINS", icon: "$", modal: "buyCoins" }];
 
 export const GAME_BUTTONS: Record<string, GameButton[]> = {
-	"/vsPlayer": [
+	"/vs-player": [
 		{ label: "RESET", icon: "R", modal: "resetConfirmation" },
 		{ label: "CONFIG", icon: "C", modal: "boardConfig" },
 		{ label: "NAMES", icon: "N", modal: "names" },
 		{ label: "EXIT TO MENU", icon: "X", modal: "exitConfirmation" },
 	],
-	"/vsComputer": [
+	"/vs-computer": [
 		{ label: "RESET", icon: "R", modal: "resetConfirmation" },
 		{ label: "CONFIG", icon: "C", modal: "boardConfig" },
 		{ label: "AI LEVEL", icon: "D", modal: "difficulty" },
 		{ label: "EXIT TO MENU", icon: "X", modal: "exitConfirmation" },
 	],
-	"/liveMatch": [
+	"/live-match": [
 		{ label: "EXIT TO MENU", icon: "X", modal: "exitConfirmation" },
 	],
 };
 
 export const NAV_ITEMS: SidebarNavItem[] = [
-	{ href: "/vsComputer", label: "VS CPU", icon: ">" },
-	{ href: "/vsPlayer", label: "VS PLAYER", icon: "+" },
-	{ href: "/liveMatch", label: "LIVE", icon: "#" },
+	{ href: "/vs-computer", label: "VS CPU", icon: ">" },
+	{ href: "/vs-player", label: "VS PLAYER", icon: "+" },
+	{ href: "/live-match", label: "LIVE", icon: "#" },
 	{ href: "/downloads", label: "DOWNLOADS", icon: "=" },
 	{
 		href: "https://github.com/notakto/notakto-website/issues",
@@ -69,4 +69,4 @@ export const MODAL_ITEMS: {
 	{ label: "LEADERBOARD", icon: "§", modal: "leaderboard" },
 ];
 
-export const GAME_PAGES = ["/vsPlayer", "/vsComputer", "/liveMatch"];
+export const GAME_PAGES = ["/vs-player", "/vs-computer", "/live-match"];
