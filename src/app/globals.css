@@ -4,6 +4,11 @@
 @import "../shared/styles/layout-utilities.css";
 
 @theme {
+	--text-pixel-6: 6px;
+	--text-pixel-7: 7px;
+	--text-pixel-8: 8px;
+	--text-pixel-9: 9px;
+	--text-pixel-10: 10px;
 	/* Animations */
 	--animate-blink: blink 1s step-end infinite;
 	--animate-pulse-pixel: pulse-pixel 2s ease-in-out infinite;

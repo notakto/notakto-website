@@ -14,7 +14,7 @@ export function LeaderboardRow({
 	return (
 		<tr
 			className={clsx(
-				"border-b border-stone-300/10 text-[8px] md:text-sm",
+				"border-b border-stone-300/10 text-pixel-8 md:text-sm",
 
 				// Current player: subtle red-tinted surface.
 				isCurrentUser && "bg-rose-700/10",
@@ -45,7 +45,7 @@ export function LeaderboardRow({
 							"border border-rose-700/50",
 							"bg-rose-700/15",
 							"px-1.5 py-0.5",
-							"text-[6px] sm:text-[8px]",
+							"text-pixel-6 sm:text-pixel-8",
 							"leading-none text-rose-700",
 							"align-middle",
 						)}>

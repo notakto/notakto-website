@@ -36,7 +36,7 @@ export default function BuyCoinsStatusLine({
 	return (
 		<div
 			className={clsx(
-				"mt-4 flex items-start gap-2  text-[8px] uppercase leading-5",
+				"mt-4 flex items-start gap-2  text-pixel-8 uppercase leading-5",
 				isSuccess && "text-green-700",
 				isFailure && "text-rose-700",
 				!isSuccess && !isFailure && "text-yellow-600",

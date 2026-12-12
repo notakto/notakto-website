@@ -25,7 +25,7 @@ export default function SidebarAuthButton({
 			onClick={onClick}
 			onMouseEnter={(event) => showTooltip(event, label)}
 			onMouseLeave={hideTooltip}
-			className={`px-4 py-3 border-t-3 border-gray-700  text-[8px] cursor-pointer transition-colors flex items-center gap-3 uppercase tracking-wider ${
+			className={`px-4 py-3 border-t-3 border-gray-700  text-pixel-8 cursor-pointer transition-colors flex items-center gap-3 uppercase tracking-wider ${
 				isSignedIn
 					? "text-stone-400 hover:text-stone-300 hover:bg-slate-800"
 					: "bg-rose-700 text-stone-300 hover:bg-rose-600"

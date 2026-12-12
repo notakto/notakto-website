@@ -116,7 +116,7 @@ export default function BuyCoinsCheckoutSummary({
 					textColor={"text-orange-50"}
 				/>
 				{flowStatus === "confirmed" && confirmedAmountCents !== null && (
-					<div className="flex justify-between gap-4 border-t-3 border-gray-700 py-3 text-[7px] uppercase leading-5 text-stone-400">
+					<div className="flex justify-between gap-4 border-t-3 border-gray-700 py-3 text-pixel-7 uppercase leading-5 text-stone-400">
 						<span>Paid</span>
 						<strong className="text-right font-normal text-green-700">
 							{formatCents(confirmedAmountCents)}
@@ -137,7 +137,7 @@ export default function BuyCoinsCheckoutSummary({
 				<button
 					type="button"
 					onClick={onOpenCheckout}
-					className="mt-3 w-full border-3 border-gray-700 bg-slate-800 px-4 py-3  text-[8px] uppercase tracking-wider text-stone-400 shadow-[3px_3px_0_var(--color-slate-950)] hover:text-stone-300">
+					className="mt-3 w-full border-3 border-gray-700 bg-slate-800 px-4 py-3  text-pixel-8 uppercase tracking-wider text-stone-400 shadow-[3px_3px_0_var(--color-slate-950)] hover:text-stone-300">
 					OPEN CHECKOUT
 				</button>
 			)}

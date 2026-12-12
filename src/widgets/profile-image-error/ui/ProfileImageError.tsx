@@ -1,5 +1,5 @@
 export default function ProfileImageError() {
 	return (
-		<div className="mx-auto  text-[8px] text-gray-500">IMAGE LOAD ERROR</div>
+		<div className="mx-auto  text-pixel-8 text-gray-500">IMAGE LOAD ERROR</div>
 	);
 }

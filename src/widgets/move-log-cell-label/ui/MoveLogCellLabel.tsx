@@ -5,7 +5,7 @@ interface MoveLogCellLabelProps {
 
 export default function MoveLogCellLabel({ row, col }: MoveLogCellLabelProps) {
 	return (
-		<span className=" text-[7px] text-gray-500">
+		<span className=" text-pixel-7 text-gray-500">
 			[{row},{col}]
 		</span>
 	);
